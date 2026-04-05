@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluent Appx 批量安装器 - Midio1013's Page</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background-color: #e2e826;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .site-title {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .main-content {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #e2e826;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-size: 22px;
+        }
+
+        h3 {
+            color: #444;
+            margin: 20px 0 10px 0;
+            font-size: 18px;
+        }
+
+        ul, ol {
+            color: #666;
+            line-height: 1.8;
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #c7254e;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #e2e826;
+        }
+
+        .feature-item h3 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .feature-item p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .feature-item ul {
+            margin-left: 18px;
+            margin-bottom: 0;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .badge-windows {
+            background-color: #0078d4;
+            color: white;
+        }
+
+        .badge-powershell {
+            background-color: #5391fe;
+            color: white;
+        }
+
+        .badge-format {
+            background-color: #ff8c00;
+            color: white;
+        }
+
+        .badge-license {
+            background-color: #ffd700;
+            color: #333;
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .format-item {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .section-card {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .warning-box ul {
+            color: #856404;
+            margin-left: 25px;
+        }
+
+        a {
+            color: #e2e826;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="site-title">Midio1013's Page</span>
+            <nav class="nav-links">
+                <a href="index.html">Page</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <a href="about.html">About</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-card">
+            <h1>📦 Fluent Appx 批量安装器</h1>
+
+            <div class="badge-container">
+                <span class="badge badge-windows">Windows 10/11</span>
+                <span class="badge badge-powershell">PowerShell 5.1+</span>
+                <span class="badge badge-format">Appx/MSix</span>
+                <span class="badge badge-license">MIT</span>
+            </div>
+
+            <p><strong>Fluent Appx 批量安装器</strong> 是一个具有 Fluent Design 风格的 <code>.appx</code>、<code>.msix</code>、<code>.appxbundle</code>、<code>.msixbundle</code> 批量安装工具，提供现代化 UI 和优秀的视觉体验。</p>
+
+            <h2>✨ 功能特性</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>🎨 Fluent Design 风格界面</h3>
+                    <p>现代化 UI，视觉体验优秀</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📦 批量安装</h3>
+                    <p>支持同时安装多个 Appx 包文件</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🖱️ 拖拽操作</h3>
+                    <p>直接拖拽文件到窗口即可添加</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📊 进度显示</h3>
+                    <p>实时显示安装进度和状态</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📋 多种格式支持</h3>
+                    <p>支持 .appx, .msix, .appxbundle, .msixbundle</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🔍 开发者模式检测</h3>
+                    <p>自动检测并提示开启开发者模式</p>
+                </div>
+            </div>
+
+            <h2>📋 支持的文件格式</h2>
+            <div class="format-grid">
+                <div class="format-item">.appx</div>
+                <div class="format-item">.msix</div>
+                <div class="format-item">.appxbundle</div>
+                <div class="format-item">.msixbundle</div>
+            </div>
+
+            <h2>💻 系统要求</h2>
+            <div class="section-card">
+                <ul>
+                    <li>Windows 10/11</li>
+                    <li>PowerShell 5.1 或更高版本</li>
+                    <li>建议开启开发者模式（设置 → 更新和安全 → 开发者选项）</li>
+                </ul>
+            </div>
+
+            <h2>🚀 使用方法</h2>
+
+            <div class="section-card">
+                <h3>方法一：直接运行</h3>
+                <ol>
+                    <li>右键点击 <code>AppxBatchInstaller.ps1</code></li>
+                    <li>选择 <strong>"使用 PowerShell 运行"</strong></li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>方法二：命令行运行</h3>
+                <p>以管理员身份打开 PowerShell，然后执行：</p>
+                <pre><code>powershell -ExecutionPolicy Bypass -File "AppxBatchInstaller.ps1"</code></pre>
+            </div>
+
+            <div class="section-card">
+                <h3>方法三：创建快捷方式</h3>
+                <p>创建一个 <code>.bat</code> 批处理文件，内容如下：</p>
+                <pre><code>@echo off
+powershell -ExecutionPolicy Bypass -File "%~dp0AppxBatchInstaller.ps1"
+pause</code></pre>
+            </div>
+
+            <h2>📖 操作说明</h2>
+            <div class="section-card">
+                <ol>
+                    <li><strong>添加文件</strong> - 点击"➕ 添加文件"按钮选择要安装的包文件</li>
+                    <li><strong>添加文件夹</strong> - 点击"📁 添加文件夹"批量添加某个文件夹内的所有包文件</li>
+                    <li><strong>拖拽添加</strong> - 直接拖拽文件到文件列表区域</li>
+                    <li><strong>开始安装</strong> - 点击"▶️ 开始安装"按钮执行批量安装</li>
+                    <li><strong>查看进度</strong> - 安装过程中实时显示进度和每个文件的状态</li>
+                </ol>
+            </div>
+
+            <h2>⚠️ 注意事项</h2>
+            <div class="warning-box">
+                <p>请留意以下事项：</p>
+                <ul>
+                    <li>部分应用可能需要<strong>管理员权限</strong>才能安装</li>
+                    <li>如果安装失败，请检查是否已开启<strong>开发者模式</strong></li>
+                    <li>某些企业签名的应用可能需要信任相应的证书</li>
+                </ul>
+            </div>
+
+            <h2>❓ 常见问题</h2>
+
+            <div class="section-card">
+                <h3>Q: 安装时提示"需要开发人员许可"？</h3>
+                <p>A: 请在 Windows 设置中开启开发者模式：</p>
+                <p><strong>设置 → 更新和安全 → 开发者选项 → 开发人员模式</strong></p>
+            </div>
+
+            <div class="section-card">
+                <h3>Q: 提示"证书不受信任"？</h3>
+                <p>A: 需要先安装并信任应用的签名证书，或使用自签名证书的应用。</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Q: 拖拽功能不生效？</h3>
+                <p>A: 请确保以正常方式运行脚本，某些受限的 PowerShell 环境可能不支持拖拽。</p>
+            </div>
+
+            <h2>📁 文件结构</h2>
+            <pre><code>AppxInstaller/
+├── AppxBatchInstaller.ps1    # 主程序
+├── 启动安装器.cmd             # 快捷启动脚本
+└── README.md                  # 说明文档</code></pre>
+
+            <h2>🔧 技术实现</h2>
+            <div class="section-card">
+                <ul>
+                    <li><strong>UI 框架</strong>: WPF (Windows Presentation Foundation)</li>
+                    <li><strong>安装命令</strong>: <code>Add-AppxPackage</code></li>
+                    <li><strong>设计风格</strong>: Microsoft Fluent Design System</li>
+                </ul>
+            </div>
+
+            <h2>🙏 致谢</h2>
+            <ul>
+                <li><a href="https://docs.microsoft.com/en-us/windows/uwp/packaging/app-packages">Microsoft Appx 文档</a> - Windows 应用打包指南</li>
+                <li><a href="https://docs.microsoft.com/en-us/powershell/module/appx/add-appxpackage">Add-AppxPackage</a> - PowerShell 命令参考</li>
+            </ul>
+
+            <p style="text-align: center; margin-top: 30px; font-size: 18px; font-weight: bold; color: #333;">
+                📦 <strong>Fluent Appx 批量安装器</strong> - 让 Appx 安装更简单！
+            </p>
+
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                <a href="index.html" class="back-link">← 返回首页</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
